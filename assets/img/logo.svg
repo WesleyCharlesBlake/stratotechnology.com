@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Strato Technology">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58b5ef"/>
+      <stop offset="1" stop-color="#7c6cf6"/>
+    </linearGradient>
+  </defs>
+  <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="url(#sg)"/>
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".95">
+    <path d="M15 30 L50 50 L85 30 M50 50 L50 90"/>
+  </g>
+  <g fill="url(#sg)" stroke="#fff" stroke-width="3">
+    <circle cx="50" cy="10" r="8"/>
+    <circle cx="15" cy="30" r="8"/>
+    <circle cx="85" cy="30" r="8"/>
+    <circle cx="50" cy="50" r="9"/>
+    <circle cx="15" cy="70" r="8"/>
+    <circle cx="85" cy="70" r="8"/>
+    <circle cx="50" cy="90" r="8"/>
+  </g>
+</svg>

@@ -1,3 +1,1 @@
-/tmp/
-/build/
-.sass-cache/
+.DS_Store

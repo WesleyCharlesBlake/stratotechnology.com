@@ -1,35 +1,40 @@
-# Middleman + Netlify CMS Starter
+# stratotechnology.com
 
-This repo contains an **[example website](https://middleman-netlify-cms.netlify.com/)** that is built with [Middleman](https://www.middlemanapp.com/) and [Netlify CMS](https://www.netlifycms.org). 
+Marketing site for **Strato Technology**: DevOps-as-a-Service, platform engineering,
+AWS / Kubernetes architecture and AI / agentic readiness consulting.
 
-*Designed and developed by [Tom Rutgers](https://www.tomrutgers.nl/)*
+Plain static HTML, CSS and a little vanilla JS. No build step, no framework, no dependencies.
 
-## About the architecture
-
-**Middleman** is a static site generator using all the shortcuts and tools in modern web development. Check out [middlemanapp.com](http://middlemanapp.com/) for detailed tutorials, including a [getting started guide](http://middlemanapp.com/basics/getting-started/).
-
-**Netlify CMS** is a CMS for static site generators. Give non-technical users a simple way to edit and add content to any site built with a static site generator. 
-
-## Getting Started
-
-Netlify CMS can run in any frontend web environment, but the quickest way to try it out is by running it on a pre-configured starter site with Netlify. Use the deploy button below to copy the repository to your account.
-
-<a href="https://app.netlify.com/start/deploy?repository=https://github.com/tomrutgers/middleman-starter-netlify-cms&amp;stack=cms"><img src="https://www.netlify.com/img/deploy/button.svg" alt="Deploy to Netlify"></a>
-
-After clicking that button, you’ll authenticate with GitHub and choose a repository name. Netlify will then automatically create a repository in your GitHub account with a copy of the files from the template. Next, it will build and deploy the new site on Netlify, bringing you to the site dashboard when the build is complete. To access the CMS, you’ll need to set up [Netlify identity](https://www.netlify.com/docs/identity/) service to authorize users to log in to the CMS. Make sure to enable [Git Gateway](https://www.netlify.com/docs/git-gateway/).
-
-### Make it work on your machine
-
-Be sure to check out the [middleman installation guide](https://middlemanapp.com/basics/install/) 
 ```
-$ git clone https://github.com/tomrutgers/middleman-starter-netlify-cms
-$ cd middleman-starter-netlify-cms
-$ bundle install
-$ middleman server
+index.html              single-page site (all sections)
+404.html                error page (set as the CloudFront / S3 error document)
+assets/css/styles.css   all styles (design tokens at the top)
+assets/js/main.js       nav, mobile menu, scroll reveals (progressive enhancement)
+assets/img/             logo.svg, og.png (social share), apple-touch-icon.png
+robots.txt, sitemap.xml
 ```
 
-### Setting up the CMS
-Follow the [Netlify CMS Quick Start Guide](https://www.netlifycms.org/docs/quick-start/#authentication) to set up authentication, and hosting.
+## Run locally
 
-### Trouble?
-[![Gitter](https://badges.gitter.im/netlify/netlify.svg)](https://gitter.im/netlify/NetlifyCMS)
+```bash
+python3 -m http.server 8080
+```
+
+Then open http://localhost:8080.
+
+## Deploy
+
+The live site is served from S3 behind CloudFront. Sync the files and invalidate the cache
+(replace the bucket and distribution ID with the real ones):
+
+```bash
+aws s3 sync . s3://<bucket> --delete \
+  --exclude ".git/*" --exclude ".claude/*" --exclude "README.md" --exclude "LICENSE" --exclude ".gitignore" --exclude "*.DS_Store"
+aws cloudfront create-invalidation --distribution-id <DISTRIBUTION_ID> --paths "/*"
+```
+
+## Editing content
+
+- Copy lives directly in `index.html`, one commented `<section>` per block.
+- Brand colours and spacing are CSS variables in `:root` at the top of `styles.css`.
+- The contact email appears once, in the `#contact` section.
