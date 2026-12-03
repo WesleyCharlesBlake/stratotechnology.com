@@ -31,7 +31,7 @@ Hosted on **Vercel**, connected to this GitHub repo:
 - Every pull request gets its own preview URL.
 
 There is no build step. Vercel serves the repo root as-is, and `vercel.json` holds clean URLs,
-redirects from the old site's URLs (`/services`, `/contact`, `/blog/...`), apex → `www`
+redirects from the old site's URLs (`/services`, `/contact`, `/blog/...`), `www` → apex (301)
 and cache/security headers. `404.html` is picked up automatically as the not-found page.
 
 ## Editing content

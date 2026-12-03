@@ -5,9 +5,9 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "stratotechnology.com" }],
-      "destination": "https://www.stratotechnology.com/:path*",
-      "permanent": true
+      "has": [{ "type": "host", "value": "www.stratotechnology.com" }],
+      "destination": "https://stratotechnology.com/:path*",
+      "statusCode": 301
     },
     { "source": "/services", "destination": "/#services", "permanent": true },
     { "source": "/service/:slug*", "destination": "/#services", "permanent": true },
