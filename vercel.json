@@ -4,9 +4,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "www.stratotechnology.com" }],
-      "destination": "https://stratotechnology.com/:path*",
+      "destination": "https://stratotechnology.com/:path",
       "statusCode": 301
     },
     { "source": "/services", "destination": "/#services", "permanent": true },
