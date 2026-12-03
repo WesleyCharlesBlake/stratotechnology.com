@@ -7,7 +7,8 @@ Plain static HTML, CSS and a little vanilla JS. No build step, no framework, no 
 
 ```
 index.html              single-page site (all sections)
-404.html                error page (set as the CloudFront / S3 error document)
+vercel.json             redirects, clean URLs and headers for Vercel
+404.html                not-found page
 assets/css/styles.css   all styles (design tokens at the top)
 assets/js/main.js       nav, mobile menu, scroll reveals (progressive enhancement)
 assets/img/             logo.svg, og.png (social share), apple-touch-icon.png
@@ -24,14 +25,14 @@ Then open http://localhost:8080.
 
 ## Deploy
 
-The live site is served from S3 behind CloudFront. Sync the files and invalidate the cache
-(replace the bucket and distribution ID with the real ones):
+Hosted on **Vercel**, connected to this GitHub repo:
 
-```bash
-aws s3 sync . s3://<bucket> --delete \
-  --exclude ".git/*" --exclude ".claude/*" --exclude "README.md" --exclude "LICENSE" --exclude ".gitignore" --exclude "*.DS_Store"
-aws cloudfront create-invalidation --distribution-id <DISTRIBUTION_ID> --paths "/*"
-```
+- Every push to `master` deploys to production.
+- Every pull request gets its own preview URL.
+
+There is no build step. Vercel serves the repo root as-is, and `vercel.json` holds clean URLs,
+redirects from the old site's URLs (`/services`, `/contact`, `/blog/...`), apex → `www`
+and cache/security headers. `404.html` is picked up automatically as the not-found page.
 
 ## Editing content
 
